@@ -1,0 +1,12 @@
+{
+  "extends": [
+    "@skbkontur/tsconfig/code-styles/strictest/library/dual-build.json",
+    "@skbkontur/tsconfig/hosts/library.json",
+    "@skbkontur/tsconfig/targets/browsers/standard.json"
+  ],
+  "compilerOptions": {
+    "outDir": "./dist",
+    "jsx": "react-jsx"
+  },
+  "files": ["esm/index.ts", "cjs/lib/index.ts"]
+}

@@ -1,0 +1,16 @@
+{
+  "extends": [
+    "./packages/tsconfig/code-styles/strictest/bundler.json",
+    "./packages/tsconfig/hosts/bundler.json",
+    "./packages/tsconfig/targets/browsers/standard.json"
+  ],
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./**/*.stories.tsx",
+    "./**/.storybook/manager.ts",
+    "./**/.storybook/preview.ts",
+    "./packages/widget-consumer-react-utils/examples/**/*"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "extends": [
+    "@skbkontur/tsconfig/code-styles/strictest/library/esm.json",
+    "@skbkontur/tsconfig/hosts/library.json",
+    "@skbkontur/tsconfig/targets/node/20.json"
+  ],
+  "compilerOptions": {
+    "outDir": "./dist"
+  },
+  "include": ["src/*.ts"]
+}

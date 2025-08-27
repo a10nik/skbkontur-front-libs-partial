@@ -1,0 +1,42 @@
+{
+  "type": "module",
+  "workspaces": [
+    "devtools",
+    "packages/tsconfig",
+    "packages/operation-result",
+    "packages/async-cancellation-token",
+    "packages/loader-builder",
+    "packages/widget-consumer-jotai-utils"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "postinstall": "npx simple-git-hooks",
+    "lerna-version": "lerna version --conventional-commits --changelog-preset conventionalcommits --no-push && devtools update-templates-after-lerna",
+    "prepare-publish": "devtools update-templates && npm run lerna-version",
+    "continue-prepare-publish": "devtools continue-update-templates && npm run lerna-version",
+    "test": "npm run test --workspaces --if-present",
+    "update-templates": "devtools update-templates",
+    "continue-update-templates": "devtools continue-update-templates"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.3.0",
+    "@commitlint/config-conventional": "^17.3.0",
+    "@lerna-lite/version": "^3.12.0",
+    "conventional-changelog-conventionalcommits": "^7.0.2",
+    "nano-staged": "^0.8.0",
+    "prettier": "^3.5.3",
+    "simple-git-hooks": "^2.8.1"
+  },
+  "nano-staged": {
+    "*.{js,jsx,ts,tsx}": "prettier --write"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "./node_modules/.bin/nano-staged",
+    "commit-msg": "./node_modules/.bin/commitlint --edit \"$@\""
+  },
+  "overrides": {
+    "rollup-plugin-sourcemaps": {
+      "@rollup/pluginutils": "^5"
+    }
+  }
+}

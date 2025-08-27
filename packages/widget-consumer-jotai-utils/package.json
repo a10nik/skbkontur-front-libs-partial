@@ -1,0 +1,53 @@
+{
+  "name": "@skbkontur/widget-consumer-jotai-utils",
+  "version": "0.0.2",
+  "type": "module",
+  "main": "./dist/cjs/lib/index.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/lib/index.d.ts",
+        "default": "./dist/cjs/lib/index.js"
+      }
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@skbkontur/loader-builder": "^10.0.7",
+    "@skbkontur/operation-result": "^1.8.8",
+    "jotai": "^2.13.1",
+    "tslib": "^2.8.1"
+  },
+  "peerDependencies": {
+    "@types/react": ">=17",
+    "react": ">=17"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@react-hookz/web": "^24.0.4",
+    "@skbkontur/devtools": "^3.0.3",
+    "@skbkontur/loader-builder": "^10.0.6",
+    "@skbkontur/tsconfig": "^5.8.1",
+    "@storybook/react-vite": "^9.0.14",
+    "@types/react-dom": "^18.0.11",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-error-boundary": "^4.0.11",
+    "serve": "^14.2.0",
+    "storybook": "^9.0.14"
+  },
+  "scripts": {
+    "build": "devtools copy-esm-to-cjs && tsc && devtools monorepo-pack",
+    "storybook": "storybook dev -p 6006",
+    "storybook-preview": "storybook build && serve -l 6006",
+    "test": "npx playwright install --with-deps && playwright test --config ./playwright.config.ts"
+  },
+  "license": "MIT",
+  "files": [
+    "dist"
+  ]
+}

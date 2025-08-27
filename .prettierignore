@@ -1,0 +1,4 @@
+**/cjs
+**/dist
+**/.artifacts
+**/node_modules

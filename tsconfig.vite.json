@@ -1,0 +1,8 @@
+{
+  "extends": [
+    "./packages/tsconfig/code-styles/strictest/script.json",
+    "./packages/tsconfig/hosts/script.json",
+    "./packages/tsconfig/targets/vite/5.json"
+  ],
+  "include": ["./packages/**/vite.config.ts", "./tests/**/vite.config.ts"]
+}

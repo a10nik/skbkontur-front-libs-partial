@@ -1,0 +1,16 @@
+{
+  "extends": [
+    "./packages/tsconfig/code-styles/strictest/script.json",
+    "./packages/tsconfig/hosts/script.json",
+    "./packages/tsconfig/targets/node/20.json"
+  ],
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./tests/platform-scripts/playwright/playwright.*.config.ts",
+    "./**/playwright.config.ts",
+    "./**/*.spec.ts"
+  ],
+  "files": ["./tests/browser-playwright/playwright.config.ci.ts"]
+}

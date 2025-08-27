@@ -1,0 +1,32 @@
+{
+  "name": "@skbkontur/operation-result",
+  "version": "1.8.8",
+  "type": "module",
+  "main": "./dist/cjs/lib/index.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/lib/index.d.ts",
+        "default": "./dist/cjs/lib/index.js"
+      }
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@skbkontur/devtools": "^3.0.3",
+    "@skbkontur/tsconfig": "^5.8.1"
+  },
+  "scripts": {
+    "build": "devtools copy-esm-to-cjs && tsc && devtools monorepo-pack"
+  },
+  "files": [
+    "dist"
+  ]
+}

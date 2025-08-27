@@ -1,0 +1,15 @@
+{
+  "extends": "./packages/tsconfig/code-styles/strictest/script.json",
+  // Последняя стабильная версия ts-node не поддерживает множественный extends из TypeScript 5 чтобы использовать tsconfig.json.
+  // https://github.com/TypeStrong/ts-node/issues/2000
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "declaration": true,
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "noEmit": true,
+    "lib": ["ES2022"],
+    "target": "ES2022"
+  },
+  "include": ["./**/*.test.ts", "./**/webpack.config.ts", "./**/.storybook/main.ts"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@skbkontur/tsconfig",
+  "version": "5.8.1",
+  "type": "module",
+  "sideEffects": false,
+  "peerDependencies": {
+    "typescript": "~5.8.3"
+  },
+  "devDependencies": {
+    "@skbkontur/devtools": "^3.0.3"
+  },
+  "scripts": {
+    "build": "devtools monorepo-pack"
+  },
+  "license": "MIT"
+}
